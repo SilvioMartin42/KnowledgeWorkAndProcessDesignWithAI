@@ -1,0 +1,9 @@
+﻿{
+  "step_id": "step-2",
+  "name": "audit-quality",
+  "status": "pending",
+  "run_count": 0,
+  "last_run": null,
+  "quality_passed": null,
+  "iteration": 1
+}

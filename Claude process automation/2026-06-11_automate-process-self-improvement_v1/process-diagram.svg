@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" font-family="'Segoe UI', Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="1200" height="860" fill="#F8F9FA" rx="8"/>
+
+  <!-- Title -->
+  <text x="600" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#1A1A2E">automate-process Self-Improvement Loop</text>
+  <text x="600" y="52" text-anchor="middle" font-size="11" fill="#666">2026-06-11 · v1 · Backup → Audit → Hypothesize → Implement → Test → Accept/Revert</text>
+
+  <!-- ── DEFS ─────────────────────────────────────────────────────────── -->
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#D0021B"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2E7D32"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="115%" height="125%">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.13"/>
+    </filter>
+  </defs>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       MAIN FLOW  (center column, cx=500)
+  ═══════════════════════════════════════════════════════════════════════ -->
+
+  <!-- START -->
+  <ellipse cx="500" cy="88" rx="62" ry="22" fill="#1A1A2E" filter="url(#shadow)"/>
+  <text x="500" y="93" text-anchor="middle" font-size="12" fill="white" font-weight="bold">START</text>
+
+  <!-- START → Step 1 -->
+  <line x1="500" y1="110" x2="500" y2="128" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Step 1: backup-snapshot [sequential, blue] -->
+  <rect x="350" y="130" width="300" height="56" rx="4" fill="#4A90D9" filter="url(#shadow)"/>
+  <text x="500" y="154" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 1: backup-snapshot</text>
+  <text x="500" y="173" text-anchor="middle" font-size="10" fill="white" opacity="0.88">sequential · claude · low tokens</text>
+
+  <!-- Step 1 → Step 2 with data label -->
+  <line x1="500" y1="186" x2="500" y2="208" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="410" y="192" width="180" height="16" rx="3" fill="#E8F0FE" stroke="#C5D8F8" stroke-width="1"/>
+  <text x="500" y="204" text-anchor="middle" font-size="9.5" fill="#1A56A0">backup-path · file-manifest</text>
+
+  <!-- Step 2: audit-quality [sequential, blue] -->
+  <rect x="350" y="210" width="300" height="56" rx="4" fill="#4A90D9" filter="url(#shadow)"/>
+  <text x="500" y="234" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 2: audit-quality</text>
+  <text x="500" y="253" text-anchor="middle" font-size="10" fill="white" opacity="0.88">sequential · claude · high tokens</text>
+
+  <!-- Step 2 → Step 3 with data label -->
+  <line x1="500" y1="266" x2="500" y2="288" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="396" y="272" width="208" height="16" rx="3" fill="#E8F0FE" stroke="#C5D8F8" stroke-width="1"/>
+  <text x="500" y="284" text-anchor="middle" font-size="9.5" fill="#1A56A0">audit-report · quality-scores</text>
+
+  <!-- Step 3: generate-hypotheses [sequential, blue] -->
+  <rect x="350" y="290" width="300" height="56" rx="4" fill="#4A90D9" filter="url(#shadow)"/>
+  <text x="500" y="314" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 3: generate-hypotheses</text>
+  <text x="500" y="333" text-anchor="middle" font-size="10" fill="white" opacity="0.88">sequential · Plan · medium tokens</text>
+
+  <!-- Step 3 → Step 4 diamond -->
+  <line x1="500" y1="346" x2="500" y2="372" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="390" y="350" width="220" height="16" rx="3" fill="#FDE8EC" stroke="#F0B8C4" stroke-width="1"/>
+  <text x="500" y="362" text-anchor="middle" font-size="9.5" fill="#9B0016">hypothesis-table (ranked)</text>
+
+  <!-- Step 4: prioritize-select [conditional, red diamond] -->
+  <!-- Diamond: center (500, 410), hw=110, hh=44 -->
+  <polygon points="500,366 610,410 500,454 390,410" fill="#D0021B" filter="url(#shadow)"/>
+  <text x="500" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 4: prioritize-select</text>
+  <text x="500" y="422" text-anchor="middle" font-size="9.5" fill="white" opacity="0.88">conditional · claude · low</text>
+
+  <!-- Step 4 → Step 5 (YES, down) -->
+  <line x1="500" y1="454" x2="500" y2="476" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="512" y="469" font-size="10" font-weight="bold" fill="#2E7D32">YES</text>
+
+  <!-- Step 5: implement-changes [iterative, orange rounded] -->
+  <rect x="350" y="478" width="300" height="56" rx="16" fill="#F5A623" filter="url(#shadow)"/>
+  <text x="500" y="502" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 5: implement-changes</text>
+  <text x="500" y="521" text-anchor="middle" font-size="10" fill="white" opacity="0.88">iterative · claude · medium tokens</text>
+
+  <!-- Step 5 → Step 6 with data label -->
+  <line x1="500" y1="534" x2="500" y2="556" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="394" y="540" width="212" height="16" rx="3" fill="#FFF3E0" stroke="#F5CFA0" stroke-width="1"/>
+  <text x="500" y="552" text-anchor="middle" font-size="9.5" fill="#7A4100">change-diff · modified-files</text>
+
+  <!-- Step 6: regression-test [sequential, blue] -->
+  <rect x="350" y="558" width="300" height="56" rx="4" fill="#4A90D9" filter="url(#shadow)"/>
+  <text x="500" y="582" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 6: regression-test</text>
+  <text x="500" y="601" text-anchor="middle" font-size="10" fill="white" opacity="0.88">sequential · claude · high tokens</text>
+
+  <!-- Step 6 → Step 7 diamond -->
+  <line x1="500" y1="614" x2="500" y2="640" stroke="#555" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="380" y="620" width="240" height="16" rx="3" fill="#E8F0FE" stroke="#C5D8F8" stroke-width="1"/>
+  <text x="500" y="632" text-anchor="middle" font-size="9.5" fill="#1A56A0">before/after scores · net verdict</text>
+
+  <!-- Step 7: accept-or-revert [conditional, red diamond] -->
+  <!-- Diamond: center (500, 690), hw=110, hh=44 -->
+  <polygon points="500,646 610,690 500,734 390,690" fill="#D0021B" filter="url(#shadow)"/>
+  <text x="500" y="685" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 7: accept-or-revert</text>
+  <text x="500" y="702" text-anchor="middle" font-size="9.5" fill="white" opacity="0.88">conditional · claude · low</text>
+
+  <!-- Step 7 → END (ACCEPT, down) -->
+  <line x1="500" y1="734" x2="500" y2="762" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="514" y="753" font-size="10" font-weight="bold" fill="#2E7D32">ACCEPT</text>
+
+  <!-- END -->
+  <ellipse cx="500" cy="784" rx="62" ry="22" fill="#1A1A2E" filter="url(#shadow)"/>
+  <text x="500" y="789" text-anchor="middle" font-size="12" fill="white" font-weight="bold">END</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       TERMINATE BRANCH (Step 4 NO → right)
+  ═══════════════════════════════════════════════════════════════════════ -->
+
+  <!-- Step 4 right point (610, 410) → Terminate box -->
+  <line x1="610" y1="410" x2="740" y2="410" stroke="#D0021B" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="668" y="404" text-anchor="middle" font-size="10" font-weight="bold" fill="#D0021B">NO</text>
+
+  <!-- Terminate box -->
+  <rect x="742" y="386" width="180" height="48" rx="24" fill="#555" filter="url(#shadow)"/>
+  <text x="832" y="406" text-anchor="middle" font-size="12" font-weight="bold" fill="white">TERMINATE</text>
+  <text x="832" y="424" text-anchor="middle" font-size="10" fill="white" opacity="0.8">no viable hypotheses</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       REJECT FEEDBACK LOOP (Step 7 left → back up to Step 3)
+  ═══════════════════════════════════════════════════════════════════════ -->
+
+  <!-- Step 7 left point (390, 690) → go left to x=160, up to y=318, right to Step 3 left edge -->
+  <!-- Segment 1: left from (390, 690) to (160, 690) -->
+  <line x1="390" y1="690" x2="160" y2="690" stroke="#D0021B" stroke-width="2" stroke-dasharray="6,3"/>
+
+  <!-- Label REJECT -->
+  <text x="270" y="683" text-anchor="middle" font-size="10" font-weight="bold" fill="#D0021B">REJECT</text>
+
+  <!-- Segment 2: up from (160, 690) to (160, 318) -->
+  <line x1="160" y1="690" x2="160" y2="318" stroke="#D0021B" stroke-width="2" stroke-dasharray="6,3"/>
+
+  <!-- Segment 3: right from (160, 318) to Step 3 left edge (350, 318), with arrowhead -->
+  <line x1="160" y1="318" x2="348" y2="318" stroke="#D0021B" stroke-width="2" stroke-dasharray="6,3" marker-end="url(#arrow-red)"/>
+
+  <!-- Loop label -->
+  <rect x="90" y="488" width="60" height="44" rx="4" fill="#FDE8EC" stroke="#F0B8C4" stroke-width="1"/>
+  <text x="120" y="507" text-anchor="middle" font-size="9" fill="#9B0016" font-weight="bold">iterate</text>
+  <text x="120" y="521" text-anchor="middle" font-size="9" fill="#9B0016">↑ new</text>
+  <text x="120" y="533" text-anchor="middle" font-size="9" fill="#9B0016">findings</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       DATA FLOW ANNOTATION: Step 7 REJECT carries updated findings
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <rect x="192" y="295" width="155" height="16" rx="3" fill="#FDE8EC" stroke="#F0B8C4" stroke-width="1"/>
+  <text x="270" y="307" text-anchor="middle" font-size="9" fill="#9B0016">updated-findings → re-hypothesize</text>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       LEGEND
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <rect x="940" y="620" width="236" height="200" rx="6" fill="white" stroke="#DDD" stroke-width="1" filter="url(#shadow)"/>
+  <text x="1058" y="642" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">Legend</text>
+
+  <!-- Sequential -->
+  <rect x="958" y="654" width="22" height="14" rx="2" fill="#4A90D9"/>
+  <text x="988" y="665" font-size="10" fill="#333">Sequential step</text>
+
+  <!-- Iterative -->
+  <rect x="958" y="676" width="22" height="14" rx="7" fill="#F5A623"/>
+  <text x="988" y="687" font-size="10" fill="#333">Iterative step</text>
+
+  <!-- Conditional -->
+  <polygon points="969,702 980,712 969,722 958,712" fill="#D0021B"/>
+  <text x="988" y="715" font-size="10" fill="#333">Conditional branch</text>
+
+  <!-- Accept flow -->
+  <line x1="958" y1="732" x2="980" y2="732" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="988" y="736" font-size="10" fill="#333">Accept / proceed</text>
+
+  <!-- Reject flow -->
+  <line x1="958" y1="752" x2="980" y2="752" stroke="#D0021B" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <text x="988" y="756" font-size="10" fill="#333">Reject / loop back</text>
+
+  <!-- Data label -->
+  <rect x="958" y="764" width="22" height="14" rx="3" fill="#E8F0FE" stroke="#C5D8F8" stroke-width="1"/>
+  <text x="969" y="775" text-anchor="middle" font-size="8" fill="#1A56A0">data</text>
+  <text x="988" y="775" font-size="10" fill="#333">Data flow label</text>
+
+  <!-- Terminate -->
+  <rect x="958" y="786" width="22" height="14" rx="7" fill="#555"/>
+  <text x="988" y="797" font-size="10" fill="#333">Terminate node</text>
+
+</svg>

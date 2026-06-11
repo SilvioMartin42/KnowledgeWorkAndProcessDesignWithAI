@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PROCESS DIAGRAM TEMPLATE
+  ========================
+  Claude uses this as a reference when generating process-diagram.svg for each project.
+
+  Node shapes by step type:
+    sequential  → <rect> with sharp corners, fill="#4A90D9"
+    parallel    → <rect> with double border (two overlapping rects), fill="#7ED321"
+    iterative   → <rect> with rx="16" (rounded), fill="#F5A623"
+    conditional → <polygon> diamond shape, fill="#D0021B"
+    start/end   → <ellipse>, fill="#333333"
+
+  Arrow labels show data flowing between steps (not just step names).
+  Layout: top-to-bottom, left-to-right for parallel branches.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="'Segoe UI', Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#F8F9FA" rx="8"/>
+
+  <!-- Title -->
+  <text x="600" y="40" text-anchor="middle" font-size="20" font-weight="bold" fill="#1A1A2E">Process Title</text>
+  <text x="600" y="62" text-anchor="middle" font-size="12" fill="#666">Generated: YYYY-MM-DD</text>
+
+  <!-- ── LEGEND (bottom-right) ──────────────────────────────────── -->
+  <g transform="translate(950, 650)">
+    <rect width="220" height="130" rx="6" fill="white" stroke="#DDD" stroke-width="1"/>
+    <text x="110" y="20" text-anchor="middle" font-size="11" font-weight="bold" fill="#333">Step Types</text>
+
+    <rect x="12" y="30" width="20" height="14" fill="#4A90D9" rx="2"/>
+    <text x="38" y="42" font-size="10" fill="#333">Sequential</text>
+
+    <rect x="12" y="52" width="20" height="14" fill="#7ED321" rx="2"/>
+    <rect x="14" y="54" width="20" height="14" fill="none" stroke="#7ED321" stroke-width="1.5"/>
+    <text x="38" y="64" font-size="10" fill="#333">Parallel</text>
+
+    <rect x="12" y="74" width="20" height="14" fill="#F5A623" rx="7"/>
+    <text x="38" y="86" font-size="10" fill="#333">Iterative</text>
+
+    <polygon points="22,88 32,96 22,104 12,96" fill="#D0021B"/>
+    <text x="38" y="100" font-size="10" fill="#333">Conditional</text>
+
+    <line x1="12" y1="115" x2="32" y2="115" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+    <text x="38" y="119" font-size="10" fill="#333">Data flow</text>
+  </g>
+
+  <!-- ── ARROW MARKER ───────────────────────────────────────────── -->
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#555"/>
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4A90D9"/>
+    </marker>
+    <filter id="shadow">
+      <feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- ── EXAMPLE: START node ───────────────────────────────────── -->
+  <ellipse cx="600" cy="110" rx="60" ry="24" fill="#333" filter="url(#shadow)"/>
+  <text x="600" y="115" text-anchor="middle" font-size="12" fill="white" font-weight="bold">START</text>
+
+  <!-- ── EXAMPLE: Sequential step ─────────────────────────────── -->
+  <rect x="500" y="160" width="200" height="60" rx="4" fill="#4A90D9" filter="url(#shadow)"/>
+  <text x="600" y="186" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 1</text>
+  <text x="600" y="204" text-anchor="middle" font-size="11" fill="white" opacity="0.9">step-name</text>
+
+  <!-- Arrow with data label -->
+  <line x1="600" y1="134" x2="600" y2="158" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <!-- Arrow between steps with data label -->
+  <line x1="600" y1="220" x2="600" y2="258" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <rect x="530" y="228" width="140" height="18" rx="3" fill="#EEF" opacity="0.9"/>
+  <text x="600" y="241" text-anchor="middle" font-size="10" fill="#333">→ output-data-name</text>
+
+  <!-- ── EXAMPLE: Conditional (diamond) ───────────────────────── -->
+  <polygon points="600,260 680,300 600,340 520,300" fill="#D0021B" filter="url(#shadow)"/>
+  <text x="600" y="296" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 2</text>
+  <text x="600" y="312" text-anchor="middle" font-size="10" fill="white" opacity="0.9">condition?</text>
+
+  <!-- ── EXAMPLE: Parallel steps ──────────────────────────────── -->
+  <!-- Branch left -->
+  <line x1="520" y1="300" x2="380" y2="400" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <text x="430" y="350" text-anchor="middle" font-size="10" fill="#D0021B" font-weight="bold">YES</text>
+
+  <rect x="280" y="400" width="200" height="60" rx="12" fill="#F5A623" filter="url(#shadow)"/>
+  <text x="380" y="426" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 3a</text>
+  <text x="380" y="444" text-anchor="middle" font-size="11" fill="white" opacity="0.9">iterative-step</text>
+
+  <!-- Branch right -->
+  <line x1="680" y1="300" x2="820" y2="400" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <text x="770" y="350" text-anchor="middle" font-size="10" fill="#D0021B" font-weight="bold">NO</text>
+
+  <rect x="720" y="400" width="200" height="60" rx="4" fill="#4A90D9" filter="url(#shadow)"/>
+  <text x="820" y="426" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 3b</text>
+  <text x="820" y="444" text-anchor="middle" font-size="11" fill="white" opacity="0.9">sequential-step</text>
+
+  <!-- Merge -->
+  <line x1="380" y1="460" x2="600" y2="558" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+  <line x1="820" y1="460" x2="600" y2="558" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <!-- ── EXAMPLE: End node ─────────────────────────────────────── -->
+  <rect x="500" y="560" width="200" height="60" rx="4" fill="#4A90D9" filter="url(#shadow)"/>
+  <text x="600" y="586" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Step 4</text>
+  <text x="600" y="604" text-anchor="middle" font-size="11" fill="white" opacity="0.9">final-step</text>
+
+  <line x1="600" y1="620" x2="600" y2="658" stroke="#555" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+
+  <ellipse cx="600" cy="680" rx="60" ry="24" fill="#333" filter="url(#shadow)"/>
+  <text x="600" y="685" text-anchor="middle" font-size="12" fill="white" font-weight="bold">END</text>
+
+</svg>

@@ -1,0 +1,74 @@
+{
+  "problem": "We want to monitor whether any German cities/municipalities/regions have recently received major funding with regard to Smart City projects or anything related. The idea is that we could perhaps approach them and offer our services. Please compile a list (timeframe, contact person if easily identifiable), based on publicly available platforms.",
+  "version": "v1",
+  "created": "2026-06-11",
+  "status": "in-progress",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "define-search-strategy",
+      "type": "sequential",
+      "agent_type": "Plan",
+      "token_budget": "low",
+      "depends_on": [],
+      "inputs": ["problem statement"],
+      "outputs": ["search terms list", "platform list", "timeframe definition", "funding program names"],
+      "status": "pending"
+    },
+    {
+      "id": "step-2",
+      "name": "search-funding-platforms",
+      "type": "parallel",
+      "agent_type": "general-purpose",
+      "token_budget": "high",
+      "depends_on": ["step-1"],
+      "inputs": ["search strategy from step-1"],
+      "outputs": ["raw funding records from official databases"],
+      "status": "pending"
+    },
+    {
+      "id": "step-3",
+      "name": "search-news-announcements",
+      "type": "parallel",
+      "agent_type": "general-purpose",
+      "token_budget": "high",
+      "depends_on": ["step-1"],
+      "inputs": ["search strategy from step-1"],
+      "outputs": ["raw news and press release items with city, amount, date"],
+      "status": "pending"
+    },
+    {
+      "id": "step-4",
+      "name": "aggregate-and-deduplicate",
+      "type": "sequential",
+      "agent_type": "claude",
+      "token_budget": "medium",
+      "depends_on": ["step-2", "step-3"],
+      "inputs": ["raw funding records from step-2", "raw news items from step-3"],
+      "outputs": ["cleaned deduplicated funding list with city, program, amount, date"],
+      "status": "pending"
+    },
+    {
+      "id": "step-5",
+      "name": "identify-contacts",
+      "type": "iterative",
+      "agent_type": "general-purpose",
+      "token_budget": "high",
+      "depends_on": ["step-4"],
+      "inputs": ["deduplicated city list from step-4"],
+      "outputs": ["contact person per city (name, title, email/phone if available)"],
+      "status": "pending"
+    },
+    {
+      "id": "step-6",
+      "name": "compile-final-report",
+      "type": "sequential",
+      "agent_type": "claude",
+      "token_budget": "medium",
+      "depends_on": ["step-4", "step-5"],
+      "inputs": ["funding list from step-4", "contacts from step-5"],
+      "outputs": ["final report: city, program, amount, date, contact name, contact details"],
+      "status": "pending"
+    }
+  ]
+}

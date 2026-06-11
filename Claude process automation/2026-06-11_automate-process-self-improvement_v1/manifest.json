@@ -1,0 +1,91 @@
+{
+  "problem": "Backup the /automate-process skill and all its templates, then challenge its output quality, generate ranked improvement hypotheses, implement selected ones, and verify whether the changes produce measurable improvements.",
+  "version": "v1",
+  "created": "2026-06-11",
+  "status": "in-progress",
+  "test_problem": "Analyze the competitive landscape for a B2B SaaS company entering the project management software market",
+  "skill_under_test": ".claude/skills/automate-process.md",
+  "backup_target": "Claude process automation/backups/",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "backup-snapshot",
+      "type": "sequential",
+      "agent_type": "claude",
+      "token_budget": "low",
+      "depends_on": [],
+      "inputs": ["skill file path", "templates folder path"],
+      "outputs": ["backup folder path", "file manifest JSON"],
+      "status": "pending"
+    },
+    {
+      "id": "step-2",
+      "name": "audit-quality",
+      "type": "sequential",
+      "agent_type": "claude",
+      "token_budget": "high",
+      "depends_on": ["step-1"],
+      "inputs": ["backup manifest", "test problem description"],
+      "outputs": ["audit report", "per-dimension quality scores", "severity-ranked findings"],
+      "status": "pending"
+    },
+    {
+      "id": "step-3",
+      "name": "generate-hypotheses",
+      "type": "sequential",
+      "agent_type": "Plan",
+      "token_budget": "medium",
+      "depends_on": ["step-2"],
+      "inputs": ["audit report", "severity-ranked findings"],
+      "outputs": ["hypothesis table (hypothesis, expected improvement %, complexity, risk, success criterion)"],
+      "status": "pending"
+    },
+    {
+      "id": "step-4",
+      "name": "prioritize-select",
+      "type": "conditional",
+      "agent_type": "claude",
+      "token_budget": "low",
+      "depends_on": ["step-3"],
+      "inputs": ["hypothesis table"],
+      "outputs": ["selected hypothesis IDs", "implementation order", "measurable success thresholds"],
+      "condition": "At least one hypothesis has impact > effort — if none, TERMINATE",
+      "status": "pending"
+    },
+    {
+      "id": "step-5",
+      "name": "implement-changes",
+      "type": "iterative",
+      "agent_type": "claude",
+      "token_budget": "medium",
+      "depends_on": ["step-4"],
+      "inputs": ["selected hypotheses", "original skill file", "backup folder path"],
+      "outputs": ["modified skill files", "change diff per hypothesis"],
+      "exit_condition": "All selected hypotheses implemented",
+      "status": "pending"
+    },
+    {
+      "id": "step-6",
+      "name": "regression-test",
+      "type": "sequential",
+      "agent_type": "claude",
+      "token_budget": "high",
+      "depends_on": ["step-5"],
+      "inputs": ["test problem from step-2", "modified skill files", "original audit scores"],
+      "outputs": ["before/after quality score comparison", "regression findings", "net improvement verdict"],
+      "status": "pending"
+    },
+    {
+      "id": "step-7",
+      "name": "accept-or-revert",
+      "type": "conditional",
+      "agent_type": "claude",
+      "token_budget": "low",
+      "depends_on": ["step-6"],
+      "inputs": ["comparison report", "backup folder path", "success thresholds from step-4"],
+      "outputs": ["decision log", "final file state"],
+      "condition": "ACCEPT if net improvement ≥ threshold with no regressions; REJECT loops back to step-3",
+      "status": "pending"
+    }
+  ]
+}
